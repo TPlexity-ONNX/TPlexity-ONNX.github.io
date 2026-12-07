@@ -1,0 +1,6 @@
+# [2026-12-07] [TPlexity, SEO, Robots] - Organized by Gemini
+User-agent: *
+Allow: /
+
+Sitemap: https://tplexity-onnx.github.io/sitemap-pages.xml
+Sitemap: https://tplexity-onnx.github.io/sitemap.txt

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 800"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-label="TPlexity ONNX - GM animated bio-to-tensor intro">
+  <title>TPlexity ONNX - GM — Learn ONNX Through Nature</title>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="43%" r="55%">
+      <stop offset="0%" stop-color="#1b241e"/>
+      <stop offset="68%" stop-color="#111512"/>
+      <stop offset="100%" stop-color="#0f1210"/>
+    </radialGradient>
+    <radialGradient id="bioFill" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cc7b47" stop-opacity="0.22"/>
+      <stop offset="52%" stop-color="#5fa378" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5fa378" stop-opacity="0.04"/>
+    </radialGradient>
+    <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2cb72"/>
+      <stop offset="65%" stop-color="#d9a74a"/>
+      <stop offset="100%" stop-color="#9e7226"/>
+    </radialGradient>
+  </defs>
+
+  <style><![CDATA[
+    .bg-rect { fill: url(#bgGlow); }
+
+    /* Phase 1 (0.0s - 1.2s): Living Trichoplax organism */
+    .bio-disc-wrap {
+      transform-origin: 400px 345px;
+      animation: bioMorph 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bio-membrane {
+      fill: url(#bioFill);
+      stroke: #5fa378;
+      stroke-width: 2.2;
+      stroke-opacity: 0.85;
+      transform-origin: 400px 345px;
+      animation: bioBreathe 1.4s ease-in-out forwards;
+    }
+    .bio-wnt-zone {
+      fill: none;
+      stroke: #cc7b47;
+      stroke-width: 1.4;
+      stroke-dasharray: 5 6;
+      opacity: 0;
+      animation: zoneFade 1.5s ease-out 0.18s forwards;
+    }
+    .crystal-dot {
+      fill: #d9a74a;
+      opacity: 0;
+      animation: crystalPop 1.6s ease-out forwards;
+    }
+
+    /* Phase 2 (1.05s - 2.3s): Paracrine peptide wave */
+    .wave-ring-1 {
+      fill: none;
+      stroke: #cc7b47;
+      stroke-width: 3;
+      opacity: 0;
+      transform-origin: 400px 345px;
+      animation: waveExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+    }
+    .wave-ring-2 {
+      fill: none;
+      stroke: #d9a74a;
+      stroke-width: 2;
+      opacity: 0;
+      transform-origin: 400px 345px;
+      animation: waveExpand 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.22s forwards;
+    }
+
+    /* Phase 2.5 (1.3s - 2.5s): Plex.ONNX 4-Channel Tensor Graph locks in */
+    .state-ring {
+      fill: none;
+      stroke: #cc7b47;
+      stroke-width: 1.6;
+      stroke-dasharray: 6 6;
+      opacity: 0;
+      transform-origin: 400px 345px;
+      animation: ringLock 0.8s ease-out 1.45s forwards, ringSpin 26s linear 2.2s infinite;
+    }
+    .outer-orbit {
+      fill: none;
+      stroke: #2e3a32;
+      stroke-width: 1.2;
+      stroke-dasharray: 3 8;
+      opacity: 0;
+      animation: fadeInSimple 0.7s ease-out 1.35s forwards;
+    }
+    .onnx-edge {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawLine 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .onnx-edge-inner {
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      animation: drawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .onnx-node {
+      opacity: 0;
+      animation: nodeLock 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .core-hub {
+      transform-origin: 400px 345px;
+      opacity: 0;
+      animation: coreAppear 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+    }
+    .core-halo {
+      fill: none;
+      stroke: #d9a74a;
+      stroke-width: 1.4;
+      opacity: 0;
+      transform-origin: 400px 345px;
+      animation: haloPulse 2.8s ease-in-out 2.5s infinite;
+    }
+
+    /* Phase 3 (2.4s - 3.5s): Brand wordmark & verified Deep Research spec */
+    .brand-block {
+      opacity: 0;
+      animation: brandRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 2.40s forwards;
+    }
+
+    .node-cap {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .node-sub {
+      font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.04em;
+    }
+    .gate-lbl {
+      font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .brand-title {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      fill: #e6e2d6;
+    }
+    .brand-accent {
+      fill: #d9a74a;
+    }
+    .brand-sub {
+      font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      fill: #98a196;
+    }
+    .brand-meta {
+      font-family: ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      fill: #6f7c72;
+    }
+
+    @keyframes bioMorph {
+      0%   { opacity: 0; transform: scale(0.76); }
+      28%  { opacity: 1; transform: scale(1.02); }
+      72%  { opacity: 0.92; transform: scale(1.0); }
+      100% { opacity: 0.24; transform: scale(0.98); }
+    }
+    @keyframes bioBreathe {
+      0%   { transform: scale(0.94) rotate(-4deg); }
+      55%  { transform: scale(1.03) rotate(2deg); }
+      100% { transform: scale(1.0) rotate(0deg); }
+    }
+    @keyframes zoneFade {
+      0%   { opacity: 0; }
+      35%  { opacity: 0.65; }
+      100% { opacity: 0.18; }
+    }
+    @keyframes crystalPop {
+      0%   { opacity: 0; }
+      30%  { opacity: 0.92; }
+      75%  { opacity: 0.82; }
+      100% { opacity: 0.35; }
+    }
+    @keyframes waveExpand {
+      0%   { opacity: 0.92; transform: scale(0.14); stroke-width: 4; }
+      70%  { opacity: 0.45; }
+      100% { opacity: 0; transform: scale(1.18); stroke-width: 0.6; }
+    }
+    @keyframes ringLock {
+      0%   { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 0.72; transform: scale(1.0); }
+    }
+    @keyframes ringSpin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes nodeLock {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes coreAppear {
+      0%   { opacity: 0; transform: scale(0.55); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.18; transform: scale(1.0); }
+      50%      { opacity: 0.55; transform: scale(1.18); }
+    }
+    @keyframes fadeInSimple {
+      to { opacity: 1; }
+    }
+    @keyframes brandRise {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+      .onnx-edge, .onnx-edge-inner { stroke-dashoffset: 0 !important; }
+      .onnx-node, .core-hub, .brand-block, .outer-orbit { opacity: 1 !important; }
+      .bio-disc-wrap { opacity: 0.28 !important; }
+    }
+  ]]></style>
+
+  <!-- Deep Obsidian Stage -->
+  <rect class="bg-rect" x="0" y="0" width="800" height="800"/>
+
+  <!-- Geometric Reference Orbits -->
+  <circle class="outer-orbit" cx="400" cy="345" r="206"/>
+  <circle class="state-ring" cx="400" cy="345" r="112"/>
+
+  <!-- PHASE 1: Living Trichoplax adhaerens Disc + Wnt Zone + 16 Rim Aragonite Crystals -->
+  <g class="bio-disc-wrap">
+    <path class="bio-membrane"
+          d="M 400 122
+             C 482 118, 565 162, 608 232
+             C 644 290, 636 374, 604 440
+             C 568 514, 492 562, 408 566
+             C 322 570, 236 534, 196 462
+             C 158 394, 162 298, 202 228
+             C 242 158, 318 126, 400 122 Z"/>
+    <circle class="bio-wnt-zone" cx="400" cy="345" r="112"/>
+    <g id="aragonite-rim">
+      <polygon class="crystal-dot" style="animation-delay:0.08s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(400.0,133.0) rotate(0.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.11s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(481.1,149.1) rotate(22.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.14s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(549.9,195.1) rotate(45.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.17s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(595.9,263.9) rotate(67.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.20s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(612.0,345.0) rotate(90.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.23s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(595.9,426.1) rotate(112.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.26s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(549.9,494.9) rotate(135.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.29s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(481.1,540.9) rotate(157.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.32s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(400.0,557.0) rotate(180.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.35s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(318.9,540.9) rotate(202.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.38s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(250.1,494.9) rotate(225.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.41s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(204.1,426.1) rotate(247.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.44s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(188.0,345.0) rotate(270.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.47s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(204.1,263.9) rotate(292.5)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.50s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(250.1,195.1) rotate(315.0)"/>
+      <polygon class="crystal-dot" style="animation-delay:0.53s" points="0,-5.5 3.6,0 0,5.5 -3.6,0" transform="translate(318.9,149.1) rotate(337.5)"/>
+    </g>
+  </g>
+
+  <!-- PHASE 2: Paracrine Peptide Diffusion Wave -->
+  <circle class="wave-ring-1" cx="400" cy="345" r="230"/>
+  <circle class="wave-ring-2" cx="400" cy="345" r="230"/>
+
+  <!-- PHASE 2.5: Plex.ONNX 4-Channel Tensor Graph -->
+  <g id="tensor-edges">
+      <path class="onnx-edge" style="animation-delay:1.32s" d="M 254.3 199.3 Q 340.3 239.4 400.0 233.0" stroke="#d9a74a" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.38s" d="M 545.7 199.3 Q 459.7 239.4 400.0 233.0" stroke="#6b93b0" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.43s" d="M 254.3 490.7 Q 340.3 450.6 400.0 457.0" stroke="#5fa378" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.49s" d="M 254.3 490.7 Q 294.4 404.7 288.0 345.0" stroke="#5fa378" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.54s" d="M 545.7 490.7 Q 505.6 404.7 512.0 345.0" stroke="#b85d5d" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.60s" d="M 254.3 199.3 Q 294.4 285.3 288.0 345.0" stroke="#d9a74a" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.65s" d="M 545.7 199.3 Q 505.6 285.3 512.0 345.0" stroke="#6b93b0" stroke-opacity="0.78"/>
+      <path class="onnx-edge" style="animation-delay:1.71s" d="M 545.7 490.7 Q 459.7 450.6 400.0 457.0" stroke="#b85d5d" stroke-opacity="0.78"/>
+      <path class="onnx-edge-inner" style="animation-delay:1.72s" d="M 400.0 233.0 L 400.0 345.0" stroke="#d9a74a" stroke-opacity="0.88"/>
+      <path class="onnx-edge-inner" style="animation-delay:1.77s" d="M 512.0 345.0 L 400.0 345.0" stroke="#b85d5d" stroke-opacity="0.88"/>
+      <path class="onnx-edge-inner" style="animation-delay:1.82s" d="M 400.0 457.0 L 400.0 345.0" stroke="#cc7b47" stroke-opacity="0.88"/>
+      <path class="onnx-edge-inner" style="animation-delay:1.87s" d="M 288.0 345.0 L 400.0 345.0" stroke="#5fa378" stroke-opacity="0.88"/>
+  </g>
+
+  <g id="tensor-nodes">
+      <g class="onnx-node" style="animation-delay:1.48s" transform="translate(254.3,199.3)">
+        <circle r="19" fill="#141a16" stroke="#d9a74a" stroke-width="2.2"/>
+        <circle r="7.5" fill="#d9a74a"/>
+        <text x="0" y="-27" text-anchor="middle" class="node-cap" fill="#e6e2d6">GRAVITY</text>
+        <text x="0" y="-13" text-anchor="middle" class="node-sub" fill="#98a196">x[0] · CaCO3</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.55s" transform="translate(545.7,199.3)">
+        <circle r="19" fill="#141a16" stroke="#6b93b0" stroke-width="2.2"/>
+        <circle r="7.5" fill="#6b93b0"/>
+        <text x="0" y="-27" text-anchor="middle" class="node-cap" fill="#e6e2d6">THERMAL</text>
+        <text x="0" y="-13" text-anchor="middle" class="node-sub" fill="#98a196">x[1] · TRP</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.62s" transform="translate(254.3,490.7)">
+        <circle r="19" fill="#141a16" stroke="#5fa378" stroke-width="2.2"/>
+        <circle r="7.5" fill="#5fa378"/>
+        <text x="0" y="35" text-anchor="middle" class="node-cap" fill="#e6e2d6">FOOD</text>
+        <text x="0" y="49" text-anchor="middle" class="node-sub" fill="#98a196">x[2] · ALGAE</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.69s" transform="translate(545.7,490.7)">
+        <circle r="19" fill="#141a16" stroke="#b85d5d" stroke-width="2.2"/>
+        <circle r="7.5" fill="#b85d5d"/>
+        <text x="0" y="35" text-anchor="middle" class="node-cap" fill="#e6e2d6">STRESS</text>
+        <text x="0" y="49" text-anchor="middle" class="node-sub" fill="#98a196">x[3] · DEC</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.66s" transform="translate(400.0,233.0)">
+        <rect x="-25" y="-13" width="50" height="26" rx="7" fill="#171e1a" stroke="#d9a74a" stroke-width="1.8"/>
+        <text x="0" y="4" text-anchor="middle" class="gate-lbl" fill="#e6e2d6">LF</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.72s" transform="translate(512.0,345.0)">
+        <rect x="-25" y="-13" width="50" height="26" rx="7" fill="#171e1a" stroke="#b85d5d" stroke-width="1.8"/>
+        <text x="0" y="4" text-anchor="middle" class="gate-lbl" fill="#e6e2d6">SIFGa</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.78s" transform="translate(400.0,457.0)">
+        <rect x="-25" y="-13" width="50" height="26" rx="7" fill="#171e1a" stroke="#cc7b47" stroke-width="1.8"/>
+        <text x="0" y="4" text-anchor="middle" class="gate-lbl" fill="#e6e2d6">ELP</text>
+      </g>
+      <g class="onnx-node" style="animation-delay:1.84s" transform="translate(288.0,345.0)">
+        <rect x="-25" y="-13" width="50" height="26" rx="7" fill="#171e1a" stroke="#5fa378" stroke-width="1.8"/>
+        <text x="0" y="4" text-anchor="middle" class="gate-lbl" fill="#e6e2d6">FFNPa</text>
+      </g>
+  </g>
+
+  <!-- Central Consensus Core (ReduceMean + Softmax) -->
+  <g class="core-hub">
+    <circle class="core-halo" cx="400" cy="345" r="46"/>
+    <circle cx="400" cy="345" r="36" fill="#141a16" stroke="#d9a74a" stroke-width="2.4"/>
+    <circle cx="400" cy="345" r="24" fill="url(#coreGrad)"/>
+    <circle cx="400" cy="345" r="8" fill="#0f1210"/>
+    <circle cx="400" cy="345" r="3.2" fill="#e6e2d6"/>
+  </g>
+
+  <!-- PHASE 3: Brand Wordmark inside Square Safe-Zone -->
+  <g class="brand-block">
+    <text x="400" y="658" text-anchor="middle" class="brand-title">
+      TPlexity <tspan class="brand-accent">ONNX</tspan> - GM
+    </text>
+    <text x="400" y="694" text-anchor="middle" class="brand-sub">
+      LEARN ONNX THROUGH NATURE
+    </text>
+    <text x="400" y="724" text-anchor="middle" class="brand-meta">
+      TRICHOPLAX CORE · IR 8 / OPSET 17 · 14 NODES · 1,585 B
+    </text>
+  </g>
+</svg>

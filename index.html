@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TPlexity — Interaktives 3-Layer ONNX &amp; GGUF Bio-Studio</title>
+  <meta name="description" content="Erlebe, baue und speichere ein echtes 3-Layer ONNX- &amp; GGUF-Modell im Browser: Kappe Drähte, sieh alle 3 Layer live reagieren und lade dein Modell direkt herunter.">
+  <meta name="author" content="Michael Barlozewski">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0f1210">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="TPlexity">
+
+  <link rel="canonical" href="https://tplexity-onnx.github.io/">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="TPlexity">
+  <meta property="og:title" content="TPlexity — Interaktives 3-Layer ONNX &amp; GGUF Bio-Studio">
+  <meta property="og:description" content="Alle 3 Layer live sehen, Drähte kappen &amp; verbinden, Sound einschalten und dein eigenes Plex.ONNX oder PlexInV.gguf direkt speichern.">
+  <meta property="og:url" content="https://tplexity-onnx.github.io/">
+  <meta property="og:image" content="https://tplexity-onnx.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TPlexity — 3-Layer ONNX &amp; GGUF Bio-Studio">
+  <meta name="twitter:description" content="Drähte kappen, alle 3 Layer live erleben und dein eigenes ONNX- oder GGUF-Modell mit einem Klick speichern.">
+  <meta name="twitter:image" content="https://tplexity-onnx.github.io/assets/og-card.png">
+
+  <link rel="author" href="https://micha1a.github.io/">
+  <link rel="stylesheet" href="./app.min.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TPlexity",
+    "url": "https://tplexity-onnx.github.io/",
+    "description": "Interaktives 3-Layer Bio-Studio direkt im Browser mit Live-Verdrahtung, Sound und direktem ONNX- & GGUF-Export.",
+    "inLanguage": "de",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "author": {
+      "@type": "Person",
+      "name": "Michael Barlozewski",
+      "url": "https://micha1a.github.io/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 13v2.5h4V13"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="6.5" stroke-opacity="0.85"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3" stroke-opacity="0.6"/></symbol>
+    <symbol id="i-wire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.2 16.6C10.5 14.5 13.5 9.5 16.8 7.4"/><path d="M14.5 5.8h2.5v2.5"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.1 7.6 19 17"/><path d="M8.1 16.4 19 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5"/><path d="M16 12h5"/><path d="M10 7v10"/><path d="M14 7v10"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 16.5 12 21.5 21 16.5"/></symbol>
+    <symbol id="i-bio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 3.5 9 8.5S17 21 12 21 3 17 3 11.5 7 3 12 3z"/><circle cx="9.5" cy="10.5" r="1.4" fill="currentColor"/><circle cx="14.8" cy="11.8" r="1.4" fill="currentColor"/><circle cx="11.5" cy="15.2" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="12" r="2.2"/><circle cx="12" cy="12" r="2"/><path d="M7 7.8 10.2 11"/><path d="M7 16.2 10.2 13"/><path d="M14 12h2.8"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3z"/><path d="M12 12 20 7.5"/><path d="M12 12 4 7.5"/><path d="M12 12v9"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></symbol>
+    <symbol id="i-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/><path d="M20 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H4v4"/><path d="M4 11a8 8 0 1 1 2.3 5.7"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
+  </svg>
+
+  <div id="intro" class="intro" hidden role="dialog" aria-label="TPlexity Intro">
+    <div class="intro-box">
+      <img id="intro-img" src="./assets/svg/intro.svg" alt="TPlexity Intro">
+    </div>
+    <button type="button" id="b-skip" class="btn primary">Studio starten</button>
+  </div>
+
+  <!-- Sticky Header with Direct Save ONNX / GGUF Actions always visible -->
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <div class="brand">
+        <img src="./assets/svg/logo.svg" alt="TPlexity Logo" width="40" height="40">
+        <div>
+          <h1>TPlexity <span>ONNX</span></h1>
+          <p class="sub">Verstehe KI durch Natur — 3 Layer live verdrahten &amp; speichern</p>
+        </div>
+      </div>
+      <div class="hdr-act">
+        <button type="button" id="b-onnx" class="btn save" title="Aktuelles 3-Layer-Modell als Plex.ONNX speichern">
+          <svg class="ic"><use href="#i-save"/></svg>Plex.ONNX speichern
+        </button>
+        <button type="button" id="b-gguf" class="btn save-alt" title="Gewichte als PlexInV.gguf speichern">
+          <svg class="ic"><use href="#i-box"/></svg>PlexInV.gguf speichern
+        </button>
+        <a class="btn" href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer" title="Gespeicherte ONNX-Datei im Studio testen">
+          run-onnx Studio ↗
+        </a>
+        <button type="button" id="b-snd" class="btn">
+          <svg class="ic" id="ic-snd"><use href="#i-snd-off"/></svg><span id="l-snd">Sound</span>
+        </button>
+        <button type="button" id="b-intro" class="btn" title="Intro nochmal abspielen">
+          <svg class="ic"><use href="#i-wave"/></svg>Intro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <main class="wrap">
+    <section class="studio" aria-label="Interaktives 3-Layer Studio">
+      <!-- Left: Interactive 3-Layer Canvas Stage -->
+      <article class="card stage-card">
+        <div class="bar-top">
+          <div class="tools" role="toolbar" aria-label="Ansicht und Werkzeuge">
+            <button type="button" class="btn on" data-v="hybrid"><svg class="ic"><use href="#i-layers"/></svg>Wesen + Layer</button>
+            <button type="button" class="btn" data-v="dag"><svg class="ic"><use href="#i-net"/></svg>3-Layer-Netz</button>
+            <button type="button" class="btn" data-v="bio"><svg class="ic"><use href="#i-bio"/></svg>Nur Wesen</button>
+            <span class="sep"></span>
+            <button type="button" class="btn on" data-t="select" title="Knoten ziehen oder Draht anklicken"><svg class="ic"><use href="#i-tool"/></svg>Ziehen</button>
+            <button type="button" class="btn" data-t="cut" title="Draht kappen oder reparieren"><svg class="ic"><use href="#i-cut"/></svg>Kappen</button>
+            <button type="button" class="btn" data-t="pause" title="Draht kurz pausieren"><svg class="ic"><use href="#i-pause"/></svg>Pause</button>
+            <button type="button" class="btn" data-t="wire" title="Zwei Knoten neu verbinden"><svg class="ic"><use href="#i-wire"/></svg>Verbinden</button>
+            <button type="button" id="b-cyc" class="btn danger" title="Schleifenschutz testen">Schleife testen</button>
+            <button type="button" id="b-rst" class="btn" title="Alles zurücksetzen"><svg class="ic"><use href="#i-undo"/></svg>Reset</button>
+            <button type="button" id="b-full" class="btn" title="Vollbild"><svg class="ic"><use href="#i-full"/></svg></button>
+          </div>
+          <span id="badge" class="badge">Netz bereit · 3 Layer aktiv</span>
+        </div>
+
+        <div id="shell" class="stage-wrap">
+          <canvas id="cv" aria-label="Interaktive 3-Layer Simulation"></canvas>
+        </div>
+
+        <!-- Live Inspector Strip: always explains what you hover/tap! -->
+        <div id="inspect" class="inspect">
+          <strong>Tipp:</strong> Fahre über einen Knoten oder Draht für eine Erklärung · Klicke auf einen Draht zum <strong>Kappen / Pausieren</strong> · 2-Finger-Zoom &amp; Knoten-Drag aktiv.
+        </div>
+      </article>
+
+      <!-- Right: Scenarios, Sliders & Live 3-Layer Monitor -->
+      <aside class="deck">
+        <article class="card">
+          <div class="sec-h">
+            <span class="lbl">1. Szenario wählen</span>
+            <label class="chk"><input type="checkbox" id="c-live"> Eigenleben (Takt)</label>
+          </div>
+          <div id="presets" class="presets"></div>
+        </article>
+
+        <article class="card">
+          <div class="sec-h">
+            <span class="lbl">2. Eingänge (Input-Layer)</span>
+            <strong id="mood-pill" class="mood-pill">Ziel ansteuern · 77 %</strong>
+          </div>
+          <div id="sliders" class="sliders"></div>
+        </article>
+
+        <article class="card">
+          <div class="sec-h">
+            <span class="lbl">3. Alle 3 Layer live</span>
+            <div class="ltabs" role="tablist">
+              <button type="button" class="ltab on" data-lt="all">Alle</button>
+              <button type="button" class="ltab" data-lt="l1">L1 Signale</button>
+              <button type="button" class="ltab" data-lt="l2">L2 Mechanik</button>
+              <button type="button" class="ltab" data-lt="l3">L3 Aktion</button>
+            </div>
+          </div>
+          <div id="layer-l3" class="lblock">
+            <div class="lhead l3">Layer 3 · Entscheidung (Output)</div>
+            <div id="bars-l3" class="bars"></div>
+          </div>
+          <div id="layer-l1" class="lblock">
+            <div class="lhead l1">Layer 1 · Botenstoffe (Peptid-Signale)</div>
+            <div id="bars-l1" class="bars"></div>
+          </div>
+          <div id="layer-l2" class="lblock">
+            <div class="lhead l2">Layer 2 · Körper-Mechanik</div>
+            <div id="bars-l2" class="bars"></div>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- Crisp 3-Layer Visual Guide (no walls of text!) -->
+    <section class="guide" aria-label="So funktionieren die 3 Layer">
+      <article class="card g-card">
+        <span class="gtag g1">INPUT -&gt; LAYER 1</span>
+        <h2>Sinne werden zu Signalen</h2>
+        <p>Schwerkraft, Wärme, Algen und Stress lösen im ersten Layer vier chemische Botenstoffe aus — ganz ohne Gehirn. Über das gestrichelte Gedächtnis bleiben Signale kurz erhalten.</p>
+      </article>
+      <article class="card g-card">
+        <span class="gtag g2">LAYER 1 -&gt; LAYER 2</span>
+        <h2>Signale steuern den Körper</h2>
+        <p>Der zweite Layer übersetzt die Signale in echte Bewegung: Härchen zum Gleiten, Zusammenziehen bei Gefahr, eine Futtertasche zum Fressen und Rand-Lenkung zum Steuern.</p>
+      </article>
+      <article class="card g-card">
+        <span class="gtag g3">LAYER 2 -&gt; LAYER 3 &amp; EXPORT</span>
+        <h2>Entscheidung &amp; dein eigenes Modell</h2>
+        <p>Im dritten Layer entsteht das sichtbare Verhalten. Kappe oben beliebige Drähte und klicke auf <strong>Plex.ONNX speichern</strong> oder <strong>PlexInV.gguf speichern</strong>, um genau deine Version mitzunehmen.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-in">
+      <span>© 2026 Michael Barlozewski · Alle Rechte vorbehalten</span>
+      <div class="ftr-links">
+        <a href="./assets/models/Plex.ONNX" download="Plex.ONNX">Standard Plex.ONNX</a>
+        <a href="./assets/models/PlexInV.gguf" download="PlexInV.gguf">Standard PlexInV.gguf</a>
+        <a href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer">run-onnx Studio</a>
+        <a href="https://micha1a.github.io/" target="_blank" rel="noopener noreferrer">Michael Barlozewski</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.min.js" defer></script>
+</body>
+</html>

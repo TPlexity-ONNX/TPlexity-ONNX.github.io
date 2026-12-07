@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "TPlexity",
+  "short_name": "TPlexity",
+  "description": "Spiel mit einem kleinen Wesen ohne Gehirn — interaktive Bio-Simulation direkt im Browser.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1210",
+  "theme_color": "#0f1210",
+  "categories": ["entertainment", "education", "science"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

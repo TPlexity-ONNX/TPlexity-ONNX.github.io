@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 128 128"
+     role="img"
+     aria-label="TPlexity ONNX - GM Logo">
+  <title>TPlexity ONNX - GM</title>
+  <defs>
+    <radialGradient id="lBg" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1c241e"/>
+      <stop offset="100%" stop-color="#111613"/>
+    </radialGradient>
+    <linearGradient id="lGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd087"/>
+      <stop offset="100%" stop-color="#c28c32"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#lBg)" stroke="#2c3730" stroke-width="2.5"/>
+
+  <!-- Organic Trichoplax Contour -->
+  <path d="M 64 18
+           C 85 17, 104 31, 110 51
+           C 115 69, 108 92, 92 103
+           C 76 113, 51 114, 34 102
+           C 18 90, 14 68, 20 49
+           C 26 30, 43 19, 64 18 Z"
+        fill="#5fa378" fill-opacity="0.11" stroke="#5fa378" stroke-width="2.2" stroke-opacity="0.72"/>
+
+  <!-- State-Delay Peptide Ring -->
+  <circle cx="64" cy="64" r="27" fill="none" stroke="#cc7b47" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.82"/>
+
+  <!-- 4 Tensor Spokes -->
+  <g stroke-width="2.2" stroke-linecap="round">
+    <line x1="34" y1="34" x2="64" y2="64" stroke="#d9a74a"/>
+    <line x1="94" y1="34" x2="64" y2="64" stroke="#6b93b0"/>
+    <line x1="34" y1="94" x2="64" y2="64" stroke="#5fa378"/>
+    <line x1="94" y1="94" x2="64" y2="64" stroke="#b85d5d"/>
+  </g>
+
+  <!-- 4 Peripheral Sensor Nodes -->
+  <circle cx="34" cy="34" r="6.5" fill="#131815" stroke="#d9a74a" stroke-width="2.2"/>
+  <circle cx="94" cy="34" r="6.5" fill="#131815" stroke="#6b93b0" stroke-width="2.2"/>
+  <circle cx="34" cy="94" r="6.5" fill="#131815" stroke="#5fa378" stroke-width="2.2"/>
+  <circle cx="94" cy="94" r="6.5" fill="#131815" stroke="#b85d5d" stroke-width="2.2"/>
+
+  <!-- 4 Aragonite Rim Crystals (N/E/S/W) -->
+  <polygon points="64,19 67.2,24 64,29 60.8,24" fill="#d9a74a"/>
+  <polygon points="109,64 104,67.2 99,64 104,60.8" fill="#d9a74a"/>
+  <polygon points="64,109 60.8,104 64,99 67.2,104" fill="#d9a74a"/>
+  <polygon points="19,64 24,60.8 29,64 24,67.2" fill="#d9a74a"/>
+
+  <!-- Central Core Hub -->
+  <circle cx="64" cy="64" r="14.5" fill="#121714" stroke="url(#lGold)" stroke-width="2.8"/>
+  <circle cx="64" cy="64" r="6.5" fill="url(#lGold)"/>
+</svg>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="TPlexity ONNX - GM Social Card">
+  <defs>
+    <radialGradient id="ogBg" cx="76%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1b241e"/>
+      <stop offset="62%" stop-color="#111613"/>
+      <stop offset="100%" stop-color="#0f1210"/>
+    </radialGradient>
+    <linearGradient id="ogGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e5be67"/>
+      <stop offset="100%" stop-color="#cc7b47"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogBg)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="22" fill="none" stroke="#28322b" stroke-width="1.8"/>
+
+  <!-- Left Typography Column -->
+  <g transform="translate(76, 88)">
+    <rect x="0" y="0" width="322" height="32" rx="16" fill="#18201b" stroke="#36443a" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="5" fill="#5fa378"/>
+    <text x="34" y="21" font-family="ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.4" fill="#b8c4b8">
+      ZERO-BACKEND · GITHUB PAGES
+    </text>
+
+    <text x="0" y="114" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-size="60" font-weight="800" fill="#e6e2d6">
+      TPlexity <tspan fill="#d9a74a">ONNX</tspan>
+    </text>
+    <text x="0" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-size="24" font-weight="600" fill="#98a196">
+      Learn ONNX Through Nature — GM Bio-Core
+    </text>
+
+    <rect x="0" y="182" width="180" height="3" rx="1.5" fill="url(#ogGold)"/>
+
+    <text x="0" y="228" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-size="19" fill="#d2cec2">
+      Interactive Trichoplax adhaerens tensor graph,
+    </text>
+    <text x="0" y="256" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-size="19" fill="#d2cec2">
+      live Free-Plex DAG wire-cutting &amp; native browser
+    </text>
+    <text x="0" y="284" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'DejaVu Sans', Arial, sans-serif" font-size="19" fill="#d2cec2">
+      binary export for Opset-17 ONNX and GGUF v3.
+    </text>
+
+    <!-- Verified Deep-Research Spec Pills -->
+    <g transform="translate(0, 326)" font-family="ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="700">
+      <rect x="0" y="0" width="234" height="38" rx="8" fill="#171d19" stroke="#d9a74a" stroke-opacity="0.55"/>
+      <text x="14" y="24" fill="#d9a74a">Plex.ONNX · IR8/Op17 · 1,585 B</text>
+
+      <rect x="248" y="0" width="224" height="38" rx="8" fill="#171d19" stroke="#5fa378" stroke-opacity="0.55"/>
+      <text x="262" y="24" fill="#5fa378">PlexInV.gguf · v3 · 1,024 B</text>
+
+      <rect x="0" y="50" width="234" height="38" rx="8" fill="#171d19" stroke="#cc7b47" stroke-opacity="0.55"/>
+      <text x="14" y="74" fill="#cc7b47">9+14 Cell Types · 218.6 Gy</text>
+
+      <rect x="248" y="50" width="224" height="38" rx="8" fill="#171d19" stroke="#6b93b0" stroke-opacity="0.55"/>
+      <text x="262" y="74" fill="#6b93b0">O(1) KBN · 14 Nodes · DAG</text>
+    </g>
+
+    <text x="0" y="476" font-family="ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="14" fill="#8b968c">
+      tplexity-onnx.github.io  ·  A project by Michael Barlozewski (micha1a.github.io)
+    </text>
+  </g>
+
+  <!-- Right Bio-Tensor Emblem Illustration -->
+  <g transform="translate(920, 315)">
+    <circle r="218" fill="none" stroke="#232d26" stroke-width="1.4" stroke-dasharray="4 8"/>
+    <path d="M 0 -196
+             C 76 -200, 148 -158, 186 -94
+             C 218 -38, 212 38, 182 98
+             C 150 162, 82 204, 8 206
+             C -70 208, -148 176, -182 112
+             C -214 52, -210 -34, -176 -98
+             C -140 -160, -74 -192, 0 -196 Z"
+          fill="#5fa378" fill-opacity="0.11" stroke="#5fa378" stroke-width="2.4" stroke-opacity="0.72"/>
+    <circle r="106" fill="none" stroke="#cc7b47" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.8"/>
+
+    <!-- Directed Edges -->
+    <g stroke-width="2.4" stroke-linecap="round" opacity="0.82">
+      <line x1="-132" y1="-132" x2="0" y2="-106" stroke="#d9a74a"/>
+      <line x1="132" y1="-132" x2="0" y2="-106" stroke="#6b93b0"/>
+      <line x1="-132" y1="132" x2="0" y2="106" stroke="#5fa378"/>
+      <line x1="-132" y1="132" x2="-106" y2="0" stroke="#5fa378"/>
+      <line x1="132" y1="132" x2="106" y2="0" stroke="#b85d5d"/>
+      <line x1="0" y1="-106" x2="0" y2="0" stroke="#d9a74a"/>
+      <line x1="106" y1="0" x2="0" y2="0" stroke="#b85d5d"/>
+      <line x1="0" y1="106" x2="0" y2="0" stroke="#cc7b47"/>
+      <line x1="-106" y1="0" x2="0" y2="0" stroke="#5fa378"/>
+    </g>
+
+    <!-- 4 Outer Sensor Nodes -->
+    <g font-family="ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+      <g transform="translate(-132,-132)">
+        <circle r="18" fill="#131915" stroke="#d9a74a" stroke-width="2.4"/><circle r="6.5" fill="#d9a74a"/>
+        <text y="-25" fill="#e6e2d6">GRAVITY</text>
+      </g>
+      <g transform="translate(132,-132)">
+        <circle r="18" fill="#131915" stroke="#6b93b0" stroke-width="2.4"/><circle r="6.5" fill="#6b93b0"/>
+        <text y="-25" fill="#e6e2d6">THERMAL</text>
+      </g>
+      <g transform="translate(-132,132)">
+        <circle r="18" fill="#131915" stroke="#5fa378" stroke-width="2.4"/><circle r="6.5" fill="#5fa378"/>
+        <text y="34" fill="#e6e2d6">ALGAE</text>
+      </g>
+      <g transform="translate(132,132)">
+        <circle r="18" fill="#131915" stroke="#b85d5d" stroke-width="2.4"/><circle r="6.5" fill="#b85d5d"/>
+        <text y="34" fill="#e6e2d6">STRESS</text>
+      </g>
+    </g>
+
+    <!-- 4 Peptide Protoneuron Gates -->
+    <g font-family="ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#e6e2d6">
+      <g transform="translate(0,-106)"><rect x="-24" y="-12" width="48" height="24" rx="6" fill="#161d18" stroke="#d9a74a" stroke-width="1.8"/><text y="4">LF</text></g>
+      <g transform="translate(106,0)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="#161d18" stroke="#b85d5d" stroke-width="1.8"/><text y="4">SIFGa</text></g>
+      <g transform="translate(0,106)"><rect x="-24" y="-12" width="48" height="24" rx="6" fill="#161d18" stroke="#cc7b47" stroke-width="1.8"/><text y="4">ELP</text></g>
+      <g transform="translate(-106,0)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="#161d18" stroke="#5fa378" stroke-width="1.8"/><text y="4">FFNPa</text></g>
+    </g>
+
+    <!-- Core -->
+    <circle r="34" fill="#131915" stroke="#d9a74a" stroke-width="2.8"/>
+    <circle r="21" fill="#d9a74a"/>
+    <circle r="7.5" fill="#0f1210"/>
+  </g>
+</svg>
