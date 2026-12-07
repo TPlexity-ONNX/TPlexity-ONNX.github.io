@@ -1,1 +1,2 @@
 https://tplexity-onnx.github.io/
+https://tplexity-onnx.github.io/beginner/

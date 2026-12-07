@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "TPlexity",
+  "name": "TPlexity ONNX - GM",
   "short_name": "TPlexity",
-  "description": "Spiel mit einem kleinen Wesen ohne Gehirn — interaktive Bio-Simulation direkt im Browser.",
-  "lang": "de",
+  "description": "Zero-backend interactive Neural Network & ONNX Opset-17 learning workbench with dynamic ONNX and GGUF v3 compilation.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -11,7 +11,7 @@
   "orientation": "any",
   "background_color": "#0f1210",
   "theme_color": "#0f1210",
-  "categories": ["entertainment", "education", "science"],
+  "categories": ["education", "developer tools", "science"],
   "icons": [
     { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

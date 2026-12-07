@@ -1,0 +1,30 @@
+# TPlexity ONNX - GM
+<!-- [2026-12-07] [TPlexity, LLMs, ONNX, Workbench, Beginner] - Organized by Gemini -->
+
+> Zero-backend, 100% client-side interactive Neural Network & ONNX Opset-17 engineering workbench and 3-layer Bio-Studio running statically in Google Chrome on Desktop and Android.
+
+- Canonical PRO Workbench URL: https://tplexity-onnx.github.io/
+- Canonical Beginner Edition URL: https://tplexity-onnx.github.io/beginner/
+- Languages: Bilingual `EN | DE` (English default, automatic browser locale detection, persistent shared language toggle)
+- Author: Michael Barlozewski (Micha1A) — https://micha1a.github.io/ | https://github.com/Micha1A
+- Companion WebAssembly ONNX Studio: https://run-onnx.github.io/
+
+## Editions Overview
+
+### 1. PRO Workbench (`/`) — Two-Mode Neural Network & ONNX Studio (v0.2)
+1. **Mode 1 — Tplax Template (`Plex.ONNX`):**
+   - Peer-reviewed 3-layer *Trichoplax adhaerens* (Placozoa) reference neural graph (`Input Tensor -> Layer 1 Peptide Gates -> Layer 2 Mechanics -> Layer 3 Action Output`, 14 ONNX operators, `[1, 4] -> [1, 4]`).
+   - 1-click **Fork to Free-Mode** clones the active template (including paused/cut wires) into an editable custom neural network.
+   - Peer-reviewed scientific metrics only: ~98 Mb nuclear genome (11,514 protein-coding genes, 7.6 introns/kb, 82% shared human intron positions), 43,079 bp circular mtDNA, 9 somatic + 14 discrete peptidergic cell types (Najle et al., *Cell* 2023), canonical Wnt central–peripheral axis (*MBE* 2026, ~45–55% central digestive zone), positive thermotaxis threshold 0.1 °C/cm (reversibly blocked by 40 µM Naringenin), dorsal active cohesion >10x faster (`tau = 1.5 s`, Föppl–von Kármán `gamma ~ 7e4`, *PNAS* 2025), and 218.6 Gy max survived X-ray dose with 1,847.8 mutations/Mb (Fortunato et al., *PLoS Biology* 2021).
+2. **Mode 2 — Free-Mode (Custom NN Workbench):**
+   - Pure, bio-free visual neural network builder with arbitrary 2D layer columns (`Add`, `Duplicate`, `Rename`, `Delete`) and composable ONNX operators (`Input`, `Linear`, `Relu`, `Sigmoid`, `Tanh`, `Clip`, `Add`, `ReduceMean`, `Softmax`, `StateDelay`, `Output`).
+   - Double-click any node or wire to edit Float32 weight matrices `W`, bias vectors `b`, live input tensors, `Clip` scalar bounds, or wire multipliers.
+   - Live `O(V + E)` Kahn topological sort & tensor shape validation, Kahan–Babuška–Neumaier (KBN) compensated zero-allocation Float32 forward execution, IndexedDB autosave/project slots, 20-step undo ring, `.tplex.json`, and `.svg` vector exports.
+
+### 2. Beginner Edition (`/beginner/`) — Guided 3-Layer Visual Bio-Neural Playground
+- Focused, beginner-friendly visual 3-layer *Trichoplax* neural simulation (`Layer 1 Peptide Signals -> Layer 2 Tissue Mechanics -> Layer 3 Movement Output`) with interactive wire toggling (`active / paused / cut`), 4 guided scenarios, Web Audio sonification, live bilingual `EN | DE` interface, and 1-click download of `Plex.ONNX` (1,585 B) and `PlexInV.gguf` (1,024 B).
+- Direct cross-navigation header buttons switch seamlessly between **Beginner** (`./beginner/`) and **PRO Workbench** (`../`).
+
+## Dynamic Binary Specifications
+- **ONNX Protobuf v3 (`Plex.ONNX` 1,585 B reference / `PlexInV.onnx` custom):** IR Version 8, `ai.onnx` Opset 17, `ReduceMean` `axes` attribute, scalar `Clip` tensor inputs (`dims=[]`), and 10-byte `BigInt.asUintN(64, -1n)` varint for `Softmax(axis=-1)`.
+- **GGUF v3 (`PlexInV.gguf`):** Magic `GGUF`, version 3, little-endian `GGML_TYPE_F32` tensors, 32-byte alignment (`data_start % 32 === 0`), and `tplexity.topology_json` storing the active custom graph topology.

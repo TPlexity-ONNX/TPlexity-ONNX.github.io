@@ -1,223 +1,451 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- [2026-12-07] [TPlexity, v0.2, ONNX, Workbench, Landingpage] - Organized by Gemini -->
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>TPlexity — Interaktives 3-Layer ONNX &amp; GGUF Bio-Studio</title>
-  <meta name="description" content="Erlebe, baue und speichere ein echtes 3-Layer ONNX- &amp; GGUF-Modell im Browser: Kappe Drähte, sieh alle 3 Layer live reagieren und lade dein Modell direkt herunter.">
+  <title>TPlexity ONNX - GM | Interactive Neural Network &amp; ONNX Opset-17 Workbench</title>
+  <meta name="description" content="Zero-backend interactive Neural Network &amp; ONNX Opset-17 learning workbench: explore the peer-reviewed 3-layer Trichoplax adhaerens reference graph or build, wire, validate, and export custom multi-layer neural networks to ONNX and GGUF v3 in the browser.">
   <meta name="author" content="Michael Barlozewski">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f1210">
   <meta name="color-scheme" content="dark">
-  <meta name="application-name" content="TPlexity">
+  <meta name="application-name" content="TPlexity ONNX - GM">
 
+  <!-- Canonical & PWA (Zero Apple-specific cruft) -->
   <link rel="canonical" href="https://tplexity-onnx.github.io/">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./assets/svg/favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="./assets/icon-192.png">
 
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="de_DE">
-  <meta property="og:site_name" content="TPlexity">
-  <meta property="og:title" content="TPlexity — Interaktives 3-Layer ONNX &amp; GGUF Bio-Studio">
-  <meta property="og:description" content="Alle 3 Layer live sehen, Drähte kappen &amp; verbinden, Sound einschalten und dein eigenes Plex.ONNX oder PlexInV.gguf direkt speichern.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:site_name" content="TPlexity ONNX - GM">
+  <meta property="og:title" content="TPlexity ONNX - GM — Interactive Neural Network &amp; ONNX Opset-17 Workbench">
+  <meta property="og:description" content="Build custom 2D multi-layer neural networks visually, run KBN-compensated forward waves, validate DAGs in O(V+E), and compile spec-compliant ONNX (IR 8 / Opset 17) and GGUF v3 binaries directly in Google Chrome.">
   <meta property="og:url" content="https://tplexity-onnx.github.io/">
   <meta property="og:image" content="https://tplexity-onnx.github.io/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TPlexity ONNX - GM Neural Network Workbench">
 
+  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TPlexity — 3-Layer ONNX &amp; GGUF Bio-Studio">
-  <meta name="twitter:description" content="Drähte kappen, alle 3 Layer live erleben und dein eigenes ONNX- oder GGUF-Modell mit einem Klick speichern.">
+  <meta name="twitter:title" content="TPlexity ONNX - GM | Zero-Backend Neural Network &amp; ONNX Workbench">
+  <meta name="twitter:description" content="Interactive Custom NN Free-Mode + Trichoplax Opset-17 Reference Template with live ONNX &amp; GGUF v3 binary compilation.">
   <meta name="twitter:image" content="https://tplexity-onnx.github.io/assets/og-card.png">
 
   <link rel="author" href="https://micha1a.github.io/">
-  <link rel="stylesheet" href="./app.min.css">
+  <link rel="me" href="https://github.com/Micha1A">
+  <link rel="stylesheet" href="./styles/main.css">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "TPlexity",
-    "url": "https://tplexity-onnx.github.io/",
-    "description": "Interaktives 3-Layer Bio-Studio direkt im Browser mit Live-Verdrahtung, Sound und direktem ONNX- & GGUF-Export.",
-    "inLanguage": "de",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Any",
-    "isAccessibleForFree": true,
-    "author": {
-      "@type": "Person",
-      "name": "Michael Barlozewski",
-      "url": "https://micha1a.github.io/"
-    }
+    "@graph": [
+      {
+        "@type": ["WebApplication", "LearningResource"],
+        "@id": "https://tplexity-onnx.github.io/#app",
+        "name": "TPlexity ONNX - GM",
+        "url": "https://tplexity-onnx.github.io/",
+        "description": "Zero-backend client-side neural network and ONNX Opset-17 workbench combining a peer-reviewed Trichoplax adhaerens reference template with a custom multi-layer neural network builder and native ONNX/GGUF v3 binary compilers.",
+        "inLanguage": ["en", "de"],
+        "applicationCategory": "EducationalApplication",
+        "applicationSubCategory": "Neural Network Engineering & Edge AI",
+        "operatingSystem": "Chrome Desktop, Android",
+        "browserRequirements": "Requires HTML5 Canvas, ES Modules, IndexedDB, Web Audio API",
+        "isAccessibleForFree": true,
+        "learningResourceType": "Interactive Workbench",
+        "softwareVersion": "0.2.0",
+        "author": { "@id": "https://micha1a.github.io/#author" },
+        "creator": { "@id": "https://micha1a.github.io/#author" },
+        "isRelatedTo": [
+          {
+            "@type": "WebApplication",
+            "name": "run-onnx Studio",
+            "url": "https://run-onnx.github.io/"
+          }
+        ],
+        "hasPart": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://tplexity-onnx.github.io/beginner/#app",
+            "name": "TPlexity ONNX — Beginner Edition",
+            "url": "https://tplexity-onnx.github.io/beginner/"
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://micha1a.github.io/#author",
+        "name": "Michael Barlozewski",
+        "alternateName": "Micha1A",
+        "url": "https://micha1a.github.io/",
+        "sameAs": [
+          "https://github.com/Micha1A"
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
+  <!-- Vector Sprite synced with ./assets/svg/icons.svg -->
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
-    <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 13v2.5h4V13"/></symbol>
-    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="6.5" stroke-opacity="0.85"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3" stroke-opacity="0.6"/></symbol>
-    <symbol id="i-wire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.2 16.6C10.5 14.5 13.5 9.5 16.8 7.4"/><path d="M14.5 5.8h2.5v2.5"/></symbol>
-    <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.1 7.6 19 17"/><path d="M8.1 16.4 19 7"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5"/><path d="M16 12h5"/><path d="M10 7v10"/><path d="M14 7v10"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 16.5 12 21.5 21 16.5"/></symbol>
-    <symbol id="i-bio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 3.5 9 8.5S17 21 12 21 3 17 3 11.5 7 3 12 3z"/><circle cx="9.5" cy="10.5" r="1.4" fill="currentColor"/><circle cx="14.8" cy="11.8" r="1.4" fill="currentColor"/><circle cx="11.5" cy="15.2" r="1.4" fill="currentColor"/></symbol>
-    <symbol id="i-net" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="12" r="2.2"/><circle cx="12" cy="12" r="2"/><path d="M7 7.8 10.2 11"/><path d="M7 16.2 10.2 13"/><path d="M14 12h2.8"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3z"/><path d="M12 12 20 7.5"/><path d="M12 12 4 7.5"/><path d="M12 12v9"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/></symbol>
-    <symbol id="i-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/><path d="M20 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="i-snd-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/></symbol>
-    <symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7H4v4"/><path d="M4 11a8 8 0 1 1 2.3 5.7"/></symbol>
-    <symbol id="i-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
+    <symbol id="icon-toolbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/><path d="M10 13v2.5h4V13"/>
+    </symbol>
+    <symbol id="icon-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="2.5" fill="currentColor"/><circle cx="12" cy="12" r="6.5" stroke-opacity="0.85"/><circle cx="12" cy="12" r="10" stroke-dasharray="3 3" stroke-opacity="0.6"/>
+    </symbol>
+    <symbol id="icon-wire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.2 16.6C10.5 14.5 13.5 9.5 16.8 7.4"/><path d="M14.5 5.8h2.5v2.5"/>
+    </symbol>
+    <symbol id="icon-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.1 7.6 19 17"/><path d="M8.1 16.4 19 7"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12h5"/><path d="M16 12h5"/><path d="M10 7v10"/><path d="M14 7v10"/>
+    </symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 3 21 8 12 13 3 8 12 3"/><polyline points="3 12.5 12 17.5 21 12.5"/><polyline points="3 16.5 12 21.5 21 16.5"/>
+    </symbol>
+    <symbol id="icon-onnx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="19" cy="12" r="2.2"/><circle cx="12" cy="12" r="2"/><path d="M7 7.8 10.2 11"/><path d="M7 16.2 10.2 13"/><path d="M14 12h2.8"/>
+    </symbol>
+    <symbol id="icon-gguf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 20 7.5v9L12 21 4 16.5v-9L12 3z"/><path d="M12 12 20 7.5"/><path d="M12 12 4 7.5"/><path d="M12 12v9"/>
+    </symbol>
+    <symbol id="icon-audio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/><path d="M20 6a8.5 8.5 0 0 1 0 12"/>
+    </symbol>
+    <symbol id="icon-audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="4 9 9 9 14 4.5 14 19.5 9 15 4 15 4 9"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/>
+    </symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 7H4v4"/><path d="M4 11a8 8 0 1 1 2.3 5.7"/>
+    </symbol>
+    <symbol id="icon-scenarios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c5 0 9 3.5 9 8.5S17 21 12 21 3 17 3 11.5 7 3 12 3z"/><circle cx="9.5" cy="10.5" r="1.4" fill="currentColor"/><circle cx="14.8" cy="11.8" r="1.4" fill="currentColor"/><circle cx="11.5" cy="15.2" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/>
+    </symbol>
+    <symbol id="icon-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 4v11"/><polyline points="7.5 10.5 12 15 16.5 10.5"/><path d="M4 17v2a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-2"/>
+    </symbol>
   </svg>
 
-  <div id="intro" class="intro" hidden role="dialog" aria-label="TPlexity Intro">
-    <div class="intro-box">
-      <img id="intro-img" src="./assets/svg/intro.svg" alt="TPlexity Intro">
+  <!-- True Full-Viewport Pre-Start Animated Intro (No Intro button in header!) -->
+  <div id="prestart-intro" class="prestart-intro" hidden role="dialog" aria-label="TPlexity Pre-Start Intro">
+    <div class="prestart-svg-box">
+      <img id="prestart-intro-img" src="./assets/svg/intro.svg" alt="TPlexity ONNX - GM Animated Bio-to-Tensor Intro">
     </div>
-    <button type="button" id="b-skip" class="btn primary">Studio starten</button>
+    <span class="prestart-skip-hint" data-i18n="intro_skip">Tap or Click anywhere to enter Workbench</span>
   </div>
 
-  <!-- Sticky Header with Direct Save ONNX / GGUF Actions always visible -->
-  <header class="hdr">
-    <div class="wrap hdr-in">
-      <div class="brand">
-        <img src="./assets/svg/logo.svg" alt="TPlexity Logo" width="40" height="40">
-        <div>
-          <h1>TPlexity <span>ONNX</span></h1>
-          <p class="sub">Verstehe KI durch Natur — 3 Layer live verdrahten &amp; speichern</p>
+  <!-- Minimalist Header: Left = Logo+Title (opens About); Right = ONLY Mode Switch + Language Toggle -->
+  <header class="wb-header">
+    <div class="wrap wb-header-inner">
+      <button type="button" id="btn-open-about" class="brand-trigger" aria-haspopup="dialog">
+        <img src="./assets/svg/logo.svg" alt="TPlexity ONNX - GM Logo" width="36" height="36">
+        <span class="brand-name">TPlexity <span>ONNX</span> - GM</span>
+      </button>
+
+      <div class="header-controls">
+        <a href="./beginner/" id="btn-goto-beginner" class="edition-switch-btn" data-i18n="nav_beginner" data-i18n-title="nav_beginner_tip" title="Switch to Beginner 3-Layer Bio-Studio">Beginner</a>
+        <div class="seg-group" role="group" aria-label="Workbench Mode">
+          <button type="button" id="btn-mode-template" class="seg-btn is-active" data-i18n="mode_template">Template</button>
+          <button type="button" id="btn-mode-free" class="seg-btn" data-i18n="mode_free">Free-Mode</button>
         </div>
-      </div>
-      <div class="hdr-act">
-        <button type="button" id="b-onnx" class="btn save" title="Aktuelles 3-Layer-Modell als Plex.ONNX speichern">
-          <svg class="ic"><use href="#i-save"/></svg>Plex.ONNX speichern
-        </button>
-        <button type="button" id="b-gguf" class="btn save-alt" title="Gewichte als PlexInV.gguf speichern">
-          <svg class="ic"><use href="#i-box"/></svg>PlexInV.gguf speichern
-        </button>
-        <a class="btn" href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer" title="Gespeicherte ONNX-Datei im Studio testen">
-          run-onnx Studio ↗
-        </a>
-        <button type="button" id="b-snd" class="btn">
-          <svg class="ic" id="ic-snd"><use href="#i-snd-off"/></svg><span id="l-snd">Sound</span>
-        </button>
-        <button type="button" id="b-intro" class="btn" title="Intro nochmal abspielen">
-          <svg class="ic"><use href="#i-wave"/></svg>Intro
-        </button>
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" id="btn-lang-en" class="seg-btn is-active" data-i18n="lang_en">EN</button>
+          <button type="button" id="btn-lang-de" class="seg-btn" data-i18n="lang_de">DE</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <div id="toast" class="toast" hidden role="status"></div>
+  <!-- Right-Center Collapsible Floating Toolbox -->
+  <aside id="floating-toolbox" class="floating-toolbox" aria-label="Workbench Toolbox">
+    <button type="button" id="btn-tb-toggle" class="tb-trigger" title="Toolbox" aria-expanded="false">
+      <svg class="ic" style="width:20px;height:20px"><use href="#icon-toolbox"/></svg>
+    </button>
+    <div id="tb-drawer" class="tb-drawer" hidden>
+      <button type="button" id="btn-tb-wave" class="tb-btn is-active">
+        <svg class="ic"><use href="#icon-wave"/></svg><span data-i18n="tb_wave">Fire Signal Wave</span>
+      </button>
+      <div class="tb-sep"></div>
+      <button type="button" class="tb-btn is-active" data-tool="select">
+        <svg class="ic"><use href="#icon-toolbox"/></svg><span data-i18n="tb_select">Select / Drag</span>
+      </button>
+      <button type="button" class="tb-btn" data-tool="wire">
+        <svg class="ic"><use href="#icon-wire"/></svg><span data-i18n="tb_wire">Wire Ports</span>
+      </button>
+      <button type="button" class="tb-btn" data-tool="pause">
+        <svg class="ic"><use href="#icon-pause"/></svg><span data-i18n="tb_pause">Pause Wire</span>
+      </button>
+      <button type="button" class="tb-btn" data-tool="cut">
+        <svg class="ic"><use href="#icon-cut"/></svg><span data-i18n="tb_cut">Cut Wire</span>
+      </button>
+      <div class="tb-sep"></div>
+      <button type="button" id="btn-tb-fork" class="tb-btn">
+        <svg class="ic"><use href="#icon-layers"/></svg><span data-i18n="tb_fork_free">Fork to Free-Mode</span>
+      </button>
+      <button type="button" id="btn-tb-add-layer" class="tb-btn" hidden>
+        <svg class="ic"><use href="#icon-layers"/></svg><span data-i18n="tb_add_layer">+ Layer</span>
+      </button>
+      <button type="button" id="btn-tb-add-node" class="tb-btn" hidden>
+        <svg class="ic"><use href="#icon-onnx"/></svg><span data-i18n="tb_add_node">+ Node</span>
+      </button>
+      <button type="button" id="btn-tb-inspector" class="tb-btn">
+        <svg class="ic"><use href="#icon-layers"/></svg><span data-i18n="tb_inspector">Inspector &amp; Weights</span>
+      </button>
+      <button type="button" id="btn-tb-export" class="tb-btn">
+        <svg class="ic"><use href="#icon-export"/></svg><span data-i18n="tb_export">Export &amp; Import</span>
+      </button>
+      <div class="tb-sep"></div>
+      <button type="button" id="btn-tb-audio" class="tb-btn">
+        <svg class="ic" id="tb-audio-icon"><use href="#icon-audio-off"/></svg><span id="tb-audio-label" data-i18n="tb_audio_off">Audio Muted</span>
+      </button>
+      <button type="button" id="btn-tb-undo" class="tb-btn">
+        <svg class="ic"><use href="#icon-undo"/></svg><span data-i18n="tb_undo">Undo</span>
+      </button>
+      <button type="button" id="btn-tb-reset" class="tb-btn">
+        <svg class="ic"><use href="#icon-scenarios"/></svg><span data-i18n="tb_reset">Reset Graph</span>
+      </button>
+      <button type="button" id="btn-tb-fullscreen" class="tb-btn">
+        <svg class="ic"><use href="#icon-fullscreen"/></svg><span data-i18n="tb_fullscreen">Clean Fullscreen (F)</span>
+      </button>
+    </div>
+  </aside>
 
   <main class="wrap">
-    <section class="studio" aria-label="Interaktives 3-Layer Studio">
-      <!-- Left: Interactive 3-Layer Canvas Stage -->
-      <article class="card stage-card">
-        <div class="bar-top">
-          <div class="tools" role="toolbar" aria-label="Ansicht und Werkzeuge">
-            <button type="button" class="btn on" data-v="hybrid"><svg class="ic"><use href="#i-layers"/></svg>Wesen + Layer</button>
-            <button type="button" class="btn" data-v="dag"><svg class="ic"><use href="#i-net"/></svg>3-Layer-Netz</button>
-            <button type="button" class="btn" data-v="bio"><svg class="ic"><use href="#i-bio"/></svg>Nur Wesen</button>
-            <span class="sep"></span>
-            <button type="button" class="btn on" data-t="select" title="Knoten ziehen oder Draht anklicken"><svg class="ic"><use href="#i-tool"/></svg>Ziehen</button>
-            <button type="button" class="btn" data-t="cut" title="Draht kappen oder reparieren"><svg class="ic"><use href="#i-cut"/></svg>Kappen</button>
-            <button type="button" class="btn" data-t="pause" title="Draht kurz pausieren"><svg class="ic"><use href="#i-pause"/></svg>Pause</button>
-            <button type="button" class="btn" data-t="wire" title="Zwei Knoten neu verbinden"><svg class="ic"><use href="#i-wire"/></svg>Verbinden</button>
-            <button type="button" id="b-cyc" class="btn danger" title="Schleifenschutz testen">Schleife testen</button>
-            <button type="button" id="b-rst" class="btn" title="Alles zurücksetzen"><svg class="ic"><use href="#i-undo"/></svg>Reset</button>
-            <button type="button" id="b-full" class="btn" title="Vollbild"><svg class="ic"><use href="#i-full"/></svg></button>
+    <section class="workbench-layout" aria-label="Interactive Neural Network Stage">
+      <!-- Central Hero: Interactive Neural Network Graph Canvas -->
+      <article class="card stage-panel">
+        <div class="stage-topbar">
+          <span id="dag-status-pill" class="dag-pill" data-i18n="dag_valid">DAG Valid · O(V+E) Topological Order</span>
+          <div class="stage-topbar-actions">
+            <button type="button" id="btn-edit-selected" class="btn" hidden data-i18n="btn_edit_selected">Edit Selected</button>
+            <button type="button" id="btn-fork-inline" class="btn btn-green" data-i18n="btn_fork_banner">Fork Template to Free-Mode</button>
+            <button type="button" id="btn-quick-onnx" class="btn btn-primary">
+              <svg class="ic"><use href="#icon-onnx"/></svg><span id="lbl-quick-onnx">Export Plex.ONNX</span>
+            </button>
+            <a class="btn" href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer">run-onnx.github.io ↗</a>
           </div>
-          <span id="badge" class="badge">Netz bereit · 3 Layer aktiv</span>
         </div>
 
-        <div id="shell" class="stage-wrap">
-          <canvas id="cv" aria-label="Interaktive 3-Layer Simulation"></canvas>
+        <div id="stage-shell" class="stage-shell">
+          <canvas id="workbench-canvas" aria-label="Neural Network DAG Canvas"></canvas>
         </div>
 
-        <!-- Live Inspector Strip: always explains what you hover/tap! -->
-        <div id="inspect" class="inspect">
-          <strong>Tipp:</strong> Fahre über einen Knoten oder Draht für eine Erklärung · Klicke auf einen Draht zum <strong>Kappen / Pausieren</strong> · 2-Finger-Zoom &amp; Knoten-Drag aktiv.
+        <div id="stage-hint-bar" class="stage-hint-bar" data-i18n="stage_hint_template">
+          Drag nodes · Tap wires (&gt;=22px hitbox) to pause/cut · Double-click any node or wire to inspect/edit values · Fork to Free-Mode to add layers.
         </div>
       </article>
 
-      <!-- Right: Scenarios, Sliders & Live 3-Layer Monitor -->
-      <aside class="deck">
-        <article class="card">
-          <div class="sec-h">
-            <span class="lbl">1. Szenario wählen</span>
-            <label class="chk"><input type="checkbox" id="c-live"> Eigenleben (Takt)</label>
+      <!-- Side Column: Strictly Forward-Ordered Inspector (Input -> L1 -> L2 -> L3) + Bio Monitor (Template only) + Export/Projects -->
+      <aside id="side-stack" class="side-stack">
+        <!-- Mode 1 Template Inspector (Input -> Layer 1 -> Layer 2 -> Layer 3) -->
+        <article id="template-inspector-card" class="card">
+          <div class="sec-head">
+            <span class="sec-label" data-i18n="insp_title">Forward Pass Inspector (Input -&gt; L1 -&gt; L2 -&gt; L3)</span>
+            <button type="button" id="btn-step-rec" class="btn" data-i18n="recurrence_step">Step Recurrence (t+1)</button>
           </div>
-          <div id="presets" class="presets"></div>
+
+          <div id="template-presets" class="preset-grid"></div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+            <button type="button" id="btn-test-cycle" class="btn btn-danger" data-i18n="btn_test_cycle">Test Illegal Cycle</button>
+          </div>
+
+          <!-- Strictly Forward Order: 0 Input -> 1 Layer 1 -> 2 Layer 2 -> 3 Layer 3 -->
+          <div class="forward-block" data-layer-order="0">
+            <div class="forward-title" data-i18n="insp_input_vec">Input Tensor Values</div>
+            <div id="tpl-input-sliders"></div>
+          </div>
+
+          <div class="forward-block" data-layer-order="1">
+            <div class="forward-title" data-i18n="insp_l1_vec">Layer 1 · Peptide Gate Activations</div>
+            <div id="tpl-bars-l1" class="bar-list"></div>
+          </div>
+
+          <div class="forward-block" data-layer-order="2">
+            <div class="forward-title" data-i18n="insp_l2_vec">Layer 2 · Mechanical Saturations</div>
+            <div id="tpl-bars-l2" class="bar-list"></div>
+          </div>
+
+          <div class="forward-block" data-layer-order="3">
+            <div class="forward-title" data-i18n="insp_l3_vec">Layer 3 · Softmax Output Probabilities</div>
+            <div id="tpl-bars-l3" class="bar-list"></div>
+          </div>
+
+          <div class="meta-strip">
+            <span><span data-i18n="insp_dominant">Dominant Output</span>: <strong id="tpl-dominant-out">Gravitaxis/Thermotaxis (77.4%)</strong></span>
+            <span><span data-i18n="insp_kbn">KBN Compensation Δ</span>: <code id="tpl-kbn-val">0.00e+0</code></span>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="sec-h">
-            <span class="lbl">2. Eingänge (Input-Layer)</span>
-            <strong id="mood-pill" class="mood-pill">Ziel ansteuern · 77 %</strong>
+        <!-- Mode 1 Auxiliary Collapsible Bio Side Monitor (Completely hidden in Free-Mode) -->
+        <article id="bio-monitor-card" class="card">
+          <div class="sec-head">
+            <span class="sec-label" data-i18n="bio_mon_title">Trichoplax Biophysical Side Monitor</span>
+            <button type="button" id="btn-toggle-biomon" class="btn" data-i18n="bio_mon_toggle_hide">Collapse Monitor</button>
           </div>
-          <div id="sliders" class="sliders"></div>
+          <div id="bio-mon-body" class="bio-mon-body">
+            <canvas id="bio-monitor-canvas" width="150" height="112"></canvas>
+            <p style="margin:0;font-size:11.5px;color:var(--muted)" data-i18n="bio_mon_caption">
+              Auxiliary structural projection of the 3-layer reference tensor state (cilia velocity, central Wnt digestive zone, rim statocysts).
+            </p>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="sec-h">
-            <span class="lbl">3. Alle 3 Layer live</span>
-            <div class="ltabs" role="tablist">
-              <button type="button" class="ltab on" data-lt="all">Alle</button>
-              <button type="button" class="ltab" data-lt="l1">L1 Signale</button>
-              <button type="button" class="ltab" data-lt="l2">L2 Mechanik</button>
-              <button type="button" class="ltab" data-lt="l3">L3 Aktion</button>
+        <!-- Mode 2 Free-Mode Pure NN Builder & Forward Readout (Zero Bio) -->
+        <article id="free-inspector-card" class="card" hidden>
+          <div class="sec-head">
+            <span class="sec-label" data-i18n="insp_free_title">Custom NN Forward Pass &amp; Layer Manager</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap">
+              <button type="button" id="btn-fm-add-layer" class="btn btn-primary" data-i18n="fm_add_layer">+ Add Layer</button>
+              <button type="button" id="btn-fm-new-nn" class="btn" data-i18n="fm_starter_reset">New Clean 3-Layer NN</button>
             </div>
           </div>
-          <div id="layer-l3" class="lblock">
-            <div class="lhead l3">Layer 3 · Entscheidung (Output)</div>
-            <div id="bars-l3" class="bars"></div>
+          <div id="fm-layer-list" class="layer-list"></div>
+          <div id="fm-forward-readout" class="forward-block" style="margin-top:11px"></div>
+          <div class="meta-strip">
+            <span><span data-i18n="insp_dominant">Dominant Output</span>: <strong id="fm-dominant-out">-</strong></span>
+            <span><span data-i18n="insp_kbn">KBN Compensation Δ</span>: <code id="fm-kbn-val">0.00e+0</code></span>
           </div>
-          <div id="layer-l1" class="lblock">
-            <div class="lhead l1">Layer 1 · Botenstoffe (Peptid-Signale)</div>
-            <div id="bars-l1" class="bars"></div>
+        </article>
+
+        <!-- Dynamic Binary Export & Local IndexedDB Persistence Card -->
+        <article id="export-card" class="card">
+          <div class="sec-head">
+            <span class="sec-label" data-i18n="exp_heading">Binary Compilation &amp; Local Persistence</span>
           </div>
-          <div id="layer-l2" class="lblock">
-            <div class="lhead l2">Layer 2 · Körper-Mechanik</div>
-            <div id="bars-l2" class="bars"></div>
+          <div class="export-grid">
+            <button type="button" id="btn-export-onnx" class="btn btn-primary">
+              <svg class="ic"><use href="#icon-onnx"/></svg><span id="lbl-export-onnx">Export Plex.ONNX</span>
+            </button>
+            <button type="button" id="btn-export-gguf" class="btn btn-green">
+              <svg class="ic"><use href="#icon-gguf"/></svg><span data-i18n="exp_gguf_btn">Export PlexInV.gguf</span>
+            </button>
+            <button type="button" id="btn-export-json" class="btn" data-i18n="exp_json_export">Export .tplex.json</button>
+            <button type="button" id="btn-import-json" class="btn" data-i18n="exp_json_import">Import .tplex.json</button>
+            <input type="file" id="file-import-json" name="import_tplex_json" aria-label="Import .tplex.json" accept=".json,application/json" hidden>
+            <button type="button" id="btn-export-svg" class="btn" data-i18n="exp_svg_export">Export .svg Snapshot</button>
+            <button type="button" id="btn-verify-roundtrip" class="btn" data-i18n="exp_roundtrip_btn">Verify Binary Round-Trip</button>
+          </div>
+          <p class="run-onnx-note">
+            <span data-i18n="exp_run_onnx_note">Drag &amp; drop exported .onnx directly into</span>
+            <a href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer">https://run-onnx.github.io/</a>
+          </p>
+          <pre id="roundtrip-output" class="roundtrip-pre" hidden></pre>
+
+          <div class="forward-block">
+            <div class="forward-title" data-i18n="proj_heading">Local Project Slots (IndexedDB)</div>
+            <div class="slot-form">
+              <input type="text" id="input-slot-name" name="slot_name" aria-label="Project slot name" maxlength="40" data-i18n-placeholder="proj_name_placeholder" placeholder="Project slot name...">
+              <button type="button" id="btn-save-slot" class="btn btn-primary" data-i18n="proj_save_btn">Save Slot</button>
+            </div>
+            <div id="slot-list" class="slot-list"></div>
           </div>
         </article>
       </aside>
     </section>
 
-    <!-- Crisp 3-Layer Visual Guide (no walls of text!) -->
-    <section class="guide" aria-label="So funktionieren die 3 Layer">
-      <article class="card g-card">
-        <span class="gtag g1">INPUT -&gt; LAYER 1</span>
-        <h2>Sinne werden zu Signalen</h2>
-        <p>Schwerkraft, Wärme, Algen und Stress lösen im ersten Layer vier chemische Botenstoffe aus — ganz ohne Gehirn. Über das gestrichelte Gedächtnis bleiben Signale kurz erhalten.</p>
+    <!-- Concise Visible Educational & Peer-Reviewed Scientific Sections Below the Fold -->
+    <section class="edu-sections" aria-label="Technical and Biological Reference">
+      <article class="card edu-card">
+        <h2 data-i18n="edu_sec_arch_title">ONNX Opset-17 &amp; GGUF v3 Zero-Backend Compilation</h2>
+        <p data-i18n="edu_sec_arch_p1">
+          TPlexity ONNX - GM compiles visual directed acyclic graphs (DAGs) directly in browser memory into spec-compliant Protobuf v3 ONNX models (IR Version 8, ai.onnx Opset 17) and 32-byte-aligned GGUF v3 weight containers without Python, servers, or external runtime CDNs.
+        </p>
+        <p data-i18n="edu_sec_arch_p2">
+          Opset 17 preserves the deterministic ReduceMean axes attribute while using modern scalar tensor inputs for Clip (dims=[]) and 64-bit two’s-complement BigInt varints for Softmax(axis=-1). All dot products execute on pre-allocated Float32Arrays with Kahan–Babuška–Neumaier (KBN) compensation.
+        </p>
       </article>
-      <article class="card g-card">
-        <span class="gtag g2">LAYER 1 -&gt; LAYER 2</span>
-        <h2>Signale steuern den Körper</h2>
-        <p>Der zweite Layer übersetzt die Signale in echte Bewegung: Härchen zum Gleiten, Zusammenziehen bei Gefahr, eine Futtertasche zum Fressen und Rand-Lenkung zum Steuern.</p>
+
+      <article class="card edu-card">
+        <h2 data-i18n="edu_sec_dag_title">Kahn O(V+E) Topological Validation &amp; StateDelay Recurrence</h2>
+        <p data-i18n="edu_sec_dag_p1">
+          Standard ONNX graphs must be strictly acyclic. Whenever you rewire nodes in Free-Mode, Kahn’s algorithm validates topological order and tensor shapes in O(V+E) time, ignoring paused or cut wires.
+        </p>
+        <p data-i18n="edu_sec_dag_p2">
+          To model temporal memory without creating an illegal combinational loop, insert a StateDelay port: it exposes an explicit state_in [1, D] input and state_out [1, D] output pair across discrete time steps.
+        </p>
       </article>
-      <article class="card g-card">
-        <span class="gtag g3">LAYER 2 -&gt; LAYER 3 &amp; EXPORT</span>
-        <h2>Entscheidung &amp; dein eigenes Modell</h2>
-        <p>Im dritten Layer entsteht das sichtbare Verhalten. Kappe oben beliebige Drähte und klicke auf <strong>Plex.ONNX speichern</strong> oder <strong>PlexInV.gguf speichern</strong>, um genau deine Version mitzunehmen.</p>
+
+      <article class="card edu-card">
+        <h2 data-i18n="edu_sec_bio_title">Peer-Reviewed Reference Architecture: Trichoplax adhaerens (Placozoa)</h2>
+        <p data-i18n="edu_sec_bio_intro">
+          Mode 1 maps peer-reviewed biophysical measurements of Trichoplax adhaerens — a flat marine metazoan (~0.2–2 mm diameter, ~25 µm thick) lacking neurons, synapses, muscles, and gap junctions — onto a 14-node Opset-17 tensor graph:
+        </p>
+        <ul>
+          <li data-i18n="bio_fact_cells">Single-Cell Atlas (Najle et al., Cell 2023): 9 somatic major cell types (72% mono-ciliated ventral epithelial cells, &lt;0.2% aragonite crystal statocysts) plus 14 discrete peptidergic protoneuron types expressing presynaptic scaffolding and GPCRs without postsynapses.</li>
+          <li data-i18n="bio_fact_wnt">Canonical Wnt Axis (Mol. Biol. Evol. 43(4), 2026): WntA/WntB/Wnt8 and FzdA/B + Lrp5/6 pattern a central–peripheral body axis (~80% DEGs peripheral; 45–55% central digestive zone).</li>
+          <li data-i18n="bio_fact_thermo">Zero-Brain Thermotaxis &amp; Active Cohesion: Positive thermotaxis from 0.1 °C/cm via TRPM3-like channels (reversibly blocked by 40 µM Naringenin); dorsal epithelial contraction &gt;10x faster (tau = 1.5 s) with 3D–2D folding at Föppl–von Kármán gamma ~ 7e4 (PNAS 2025).</li>
+          <li data-i18n="bio_fact_genome">Genome &amp; PLoS Biology Radiobiology (Fortunato et al., 2021): ~98 Mb nuclear genome (11,514 protein-coding genes, 7.6 introns/kb, 82% shared human intron positions) and 43,079 bp circular mtDNA; 218.6 Gy maximum survived single X-ray dose with 1,847.8 mutations/Mb and 74 upregulated repair genes cleared via cellular extrusion.</li>
+        </ul>
       </article>
     </section>
   </main>
 
-  <footer class="ftr">
-    <div class="wrap ftr-in">
-      <span>© 2026 Michael Barlozewski · Alle Rechte vorbehalten</span>
-      <div class="ftr-links">
-        <a href="./assets/models/Plex.ONNX" download="Plex.ONNX">Standard Plex.ONNX</a>
-        <a href="./assets/models/PlexInV.gguf" download="PlexInV.gguf">Standard PlexInV.gguf</a>
-        <a href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer">run-onnx Studio</a>
-        <a href="https://micha1a.github.io/" target="_blank" rel="noopener noreferrer">Michael Barlozewski</a>
+  <footer class="wb-footer">
+    <div class="wrap wb-footer-inner">
+      <span data-i18n="footer_copy">TPlexity ONNX - GM · Zero-Backend Neural Network &amp; ONNX Workbench</span>
+      <div class="wb-footer-links">
+        <a href="https://micha1a.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="footer_author">Author: Michael Barlozewski</a>
+        <a href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer">run-onnx.github.io</a>
+        <a href="./assets/models/Plex.ONNX" download="Plex.ONNX">Plex.ONNX</a>
+        <a href="./assets/models/PlexInV.gguf" download="PlexInV.gguf">PlexInV.gguf</a>
+        <a href="./llms.txt">llms.txt</a>
       </div>
     </div>
   </footer>
 
-  <script src="./app.min.js" defer></script>
+  <!-- About Modal (Contains the ONLY discreet Replay Intro button) -->
+  <div id="about-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-sheet">
+      <h2 id="about-modal-title" data-i18n="about_heading">TPlexity ONNX - GM — Learn ONNX Through Nature</h2>
+      <p style="font-size:13.5px;color:#d2cdc0;margin:0 0 12px" data-i18n="about_desc">
+        A 100% client-side, zero-backend neural network &amp; ONNX Opset-17 engineering workbench.
+      </p>
+      <p style="font-size:13px;margin:0 0 8px">
+        <span data-i18n="about_credit_prefix">A project by</span>
+        <a href="https://micha1a.github.io" target="_blank" rel="noopener noreferrer" data-i18n="about_author_name">Michael Barlozewski</a>
+      </p>
+      <p style="font-size:13px;margin:0 0 14px">
+        <span data-i18n="about_studio_prefix">Test exported ONNX models in</span>
+        <a href="https://run-onnx.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="about_studio_name">run-onnx.github.io</a>
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="btn-about-replay-intro" class="btn">
+          <svg class="ic"><use href="#icon-wave"/></svg><span data-i18n="about_replay_intro">Replay Intro Animation</span>
+        </button>
+        <button type="button" id="btn-about-close" class="btn btn-primary" data-i18n="about_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Numeric Node / Wire Editor Modal (Centered Desktop / Mobile Bottom Sheet) -->
+  <div id="editor-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+    <div class="modal-sheet">
+      <h2 id="editor-modal-title">Edit Node Parameters</h2>
+      <div id="editor-form-body" class="form-grid"></div>
+      <div class="modal-actions">
+        <button type="button" id="btn-editor-delete" class="btn btn-danger" data-i18n="ed_delete">Delete Element</button>
+        <div style="display:flex;gap:8px">
+          <button type="button" id="btn-editor-cancel" class="btn" data-i18n="ed_cancel">Cancel</button>
+          <button type="button" id="btn-editor-apply" class="btn btn-primary" data-i18n="ed_apply">Apply &amp; Run Forward Pass</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
